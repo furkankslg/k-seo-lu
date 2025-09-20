@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextileWorks - Kaliteli Kumaş ve Tekstil Çözümleri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: #e74c3c;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 73, 94, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="fabric" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0,0 L20,0 L20,20 L40,20 L40,40 L20,40 L20,20 L0,20 Z" fill="%23f8f9fa" opacity="0.1"/></pattern></defs><rect width="1200" height="800" fill="url(%23fabric)"/></svg>');
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #e74c3c;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-card:nth-child(2) .product-image {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .product-card:nth-child(3) .product-image {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-info h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .product-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            color: #555;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #e74c3c;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .contact-info h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #e74c3c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 20px;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">TextileWorks</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#urunler">Ürünler</a></li>
+                    <li><a href="#istatistikler">İstatistikler</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="ana-sayfa">
+        <div class="hero-content fade-in">
+            <h1>Kaliteli Tekstil Çözümleri</h1>
+            <p>20 yılı aşkın deneyimimizle, yüksek kaliteli kumaş ve tekstil ürünleri üretiyoruz. Modern teknoloji ve geleneksel ustalığın mükemmel birleşimi.</p>
+            <a href="#urunler" class="cta-button">Ürünlerimizi İnceleyin</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="hakkimizda">
+        <div class="container">
+            <h2 class="section-title fade-in">Hakkımızda</h2>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>Tekstil Sektöründe Öncü</h3>
+                    <p>1985 yılında kurulan TextileWorks, tekstil sektöründe kalite ve inovasyonun simgesi haline gelmiştir. Modern üretim tesislerimizde, çevre dostu teknolojiler kullanarak dünya standartlarında ürünler üretiyoruz.</p>
+                    <p>Deneyimli ekibimiz ve sürekli AR-GE yatırımlarımızla, müşterilerimizin değişen ihtiyaçlarına uygun çözümler geliştiriyoruz. Sürdürülebilirlik ilkesini benimser, çevreye saygılı üretim süreçlerini tercih ediyoruz.</p>
+                    <p>Bugün 50+ ülkeye ihracat yapan güçlü bir firma olarak, global pazarda Türk tekstilini başarıyla temsil ediyoruz.</p>
+                </div>
+                <div class="about-image fade-in">
+                    🧵
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="urunler">
+        <div class="container">
+            <h2 class="section-title fade-in">Ürün Kategorilerimiz</h2>
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">👗</div>
+                    <div class="product-info">
+                        <h3>Giyim Kumaşları</h3>
+                        <p>Yüksek kaliteli pamuk, yün ve sentetik karışımlı kumaşlar. Moda endüstrisi için özel tasarım desenleri.</p>
+                        <ul class="product-features">
+                            <li>Organik pamuk kumaşları</li>
+                            <li>Premium yün kumaşları</li>
+                            <li>Stretch ve performans kumaşları</li>
+                            <li>Özel desenli kumaşlar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-image">🏠</div>
+                    <div class="product-info">
+                        <h3>Ev Tekstili</h3>
+                        <p>Yatak odası, oturma odası ve mutfak için dayanıklı ve şık tekstil ürünleri.</p>
+                        <ul class="product-features">
+                            <li>Nevresim takımları</li>
+                            <li>Perde ve stor kumaşları</li>
+                            <li>Masa örtüleri</li>
+                            <li>Dekoratif yastıklar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-image">🏭</div>
+                    <div class="product-info">
+                        <h3>Teknik Tekstil</h3>
+                        <p>Endüstriyel kullanım için özel olarak geliştirilmiş yüksek performanslı tekstil çözümleri.</p>
+                        <ul class="product-features">
+                            <li>Filtre kumaşları</li>
+                            <li>Otomotiv tekstilleri</li>
+                            <li>Medikal tekstiller</li>
+                            <li>Jeotekstil ürünler</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="istatistikler">
+        <div class="container">
+            <h2 class="section-title fade-in" style="color: white;">Rakamlarla TextileWorks</h2>
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <span class="stat-number">38</span>
+                    <div class="stat-label">Yıllık Deneyim</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">50+</span>
+                    <div class="stat-label">İhracat Ülkesi</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">500+</span>
+                    <div class="stat-label">Çalışan Sayısı</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number">1000+</span>
+                    <div class="stat-label">Mutlu Müşteri</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="iletisim">
+        <div class="container">
+            <h2 class="section-title fade-in">İletişim</h2>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h3>Bizimle İletişime Geçin</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Adres:</strong><br>
+                            Organize Sanayi Bölgesi, 1. Cadde No:45<br>
+                            Kayseri, Türkiye
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Telefon:</strong><br>
+                            +90 352 123 45 67
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>E-posta:</strong><br>
+                            info@textileworks.com.tr
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div>
+                            <strong>Web:</strong><br>
+                            www.textileworks.com.tr
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form fade-in">
+                    <h3>Mesaj Gönderin</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Konu</label>
+                            <input type="text" id="subject" name="subject">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mesaj</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button">Mesaj Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TextileWorks</h3>
+                    <p>Türkiye'nin önde gelen tekstil üreticilerinden biri olarak, kaliteli ve sürdürülebilir ürünler sunuyoruz.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Hızlı Linkler</h3>
+                    <ul>
+                        <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                        <li><a href="#hakkimizda">Hakkımızda</a></li>
+                        <li><a href="#urunler">Ürünler</a></li>
+                        <li><a href="#iletisim">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ürün Kategorileri</h3>
+                    <ul>
+                        <li><a href="#">Giyim Kumaşları</a></li>
+                        <li><a href="#">Ev Tekstili</a></li>
+                        <li><a href="#">Teknik Tekstil</a></li>
+                        <li><a href="#">Özel Üretim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kalite Sertifikaları</h3>
+                    <ul>
+                        <li>ISO 9001:2015</li>
+                        <li>OEKO-TEX Standard 100</li>
+                        <li>GOTS Sertifikası</li>
+                        <li>CE İşaretlemesi</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TextileWorks. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('.contact-form form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.');
+            this.reset();
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+                }
+            }, 20);
+        };
+
+        // Stats counter animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    const targetValue = parseInt(statNumber.textContent);
+                    if (targetValue && !statNumber.classList.contains('animated')) {
+                        statNumber.classList.add('animated');
+                        animateCounter(statNumber, targetValue);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            statsObserver.observe(item);
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Dairesel Resim ve Metin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* About Us Section */
+        .about-us {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section başlığı */
+        .about-us h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .about-us h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Ana container - Flexbox düzeni */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        /* Dairesel resim container */
+        .circular-image {
+            flex: 0 0 300px; /* Sabit genişlik */
+            width: 300px;
+            height: 300px;
+            border-radius: 50%; /* Mükemmel daire */
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .circular-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Resim placeholder için texture efekti */
+        .circular-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            border-radius: 50%;
+        }
+
+        /* Resim placeholder ikonu */
+        .image-placeholder {
+            font-size: 4rem;
+            color: white;
+            z-index: 1;
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Metin içeriği container */
+        .text-content {
+            flex: 1; /* Kalan alanı kaplar */
+            padding-left: 20px;
+        }
+
+        .text-content h2 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .text-content h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border-radius: 2px;
+        }
+
+        .text-content p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .text-content p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* Vurgulu metin alanları */
+        .highlight {
+            background: linear-gradient(120deg, rgba(52, 152, 219, 0.15) 0%, rgba(41, 128, 185, 0.15) 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2980b9;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(45deg, #2980b9, #3498db);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-us {
+                padding: 40px 20px;
+            }
+
+            .about-us h1 {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .circular-image {
+                flex: none;
+                width: 250px;
+                height: 250px;
+            }
+
+            .text-content {
+                padding-left: 0;
+            }
+
+            .text-content h2 {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+
+            .text-content h2::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .text-content p {
+                text-align: center;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .about-us {
+                padding: 30px 15px;
+            }
+
+            .about-us h1 {
+                font-size: 1.8rem;
+            }
+
+            .circular-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .image-placeholder {
+                font-size: 3rem;
+            }
+
+            .text-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .text-content p {
+                font-size: 0.95rem;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Yükleme animasyonu */
+        .about-us {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .circular-image {
+            opacity: 0;
+            transform: scale(0.8);
+            animation: scaleIn 0.8s ease 0.3s forwards;
+        }
+
+        .text-content {
+            opacity: 0;
+            transform: translateX(30px);
+            animation: slideInRight 0.8s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="about-us">
+        <h1>Hakkımızda</h1>
+        <div class="about-container">
+            <!-- Dairesel resim -->
+            <div class="circular-image">
+                <div class="image-placeholder">👥</div>
+            </div>
+            
+            <!-- Metin içeriği -->
+            <div class="text-content">
+                <h2>Misyonumuz ve Vizyonumuz</h2>
+                <p>
+                    <span class="highlight">25 yılı aşkın tecrübemizle</span> sektörde öncü konumumuzu koruyarak, 
+                    müşterilerimize en kaliteli hizmeti sunmaya devam ediyoruz. Yenilikçi yaklaşımımız ve 
+                    uzman kadromuz ile her projede mükemmelliği hedefliyoruz.
+                </p>
+                <p>
+                    Teknolojinin hızla geliştiği bu dönemde, <span class="highlight">sürekli öğrenme</span> ve 
+                    gelişim ilkemizi benimser, müşteri memnuniyetini ön planda tutarak geleceğe emin adımlarla 
+                    yürüyoruz. Güven, kalite ve inovasyon değerlerimizle her zaman yanınızdayız.
+                </p>
+                <p>
+                    Amacımız, sadece iş ortağınız değil, aynı zamanda <span class="highlight">güvenilir çözüm 
+                    partneriniz</span> olarak uzun vadeli ve sürdürülebilir başarılar elde etmenize katkı sağlamaktır. 
+                    Global standartlarda hizmet anlayışımızla sektörde fark yaratmaya devam ediyoruz.
+                </p>
+                <a href="#iletisim" class="cta-button">Daha Fazla Bilgi</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for CTA button
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Bu örnek için basit bir alert, gerçek projede sayfa geçişi yapılabilir
+            alert('İletişim bölümüne yönlendiriliyorsunuz...');
+        });
+
+        // Intersection Observer for enhanced animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe the about section
+        observer.observe(document.querySelector('.about-us'));
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özellikler - Üç Sütunlu Grid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Başlık - Ortalanmış */
+        .features h2 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .features h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Paragraf - Ortalanmış */
+        .features p {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        /* CSS Grid Container */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 eşit sütun */
+            gap: 30px; /* Sütunlar arası boşluk */
+            margin-top: 40px;
+        }
+
+        /* Grid öğeleri */
+        .grid-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Resim placeholder alanı */
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Her grid öğesi için farklı renkler */
+        .grid-item:nth-child(1) .image-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .grid-item:nth-child(2) .image-placeholder {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .grid-item:nth-child(3) .image-placeholder {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* Texture efekti */
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        /* Resim ikonu */
+        .image-icon {
+            font-size: 4rem;
+            color: white;
+            z-index: 1;
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* İçerik alanı */
+        .item-content {
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .item-content h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .item-content p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Responsive Grid Design */
+        
+        /* Tablet - 2 sütun */
+        @media (max-width: 968px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            /* Üçüncü öğe tek satırda ortalanır */
+            .grid-item:nth-child(3) {
+                grid-column: 1 / -1; /* Tam genişlik */
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Mobile - 1 sütun */
+        @media (max-width: 768px) {
+            .features {
+                padding: 40px 20px;
+            }
+
+            .features h2 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            .features p {
+                font-size: 1.1rem;
+                margin-bottom: 40px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr; /* Tek sütun */
+                gap: 20px;
+            }
+
+            /* Üçüncü öğe normal davranış */
+            .grid-item:nth-child(3) {
+                grid-column: auto;
+                max-width: none;
+            }
+
+            .image-placeholder {
+                height: 200px;
+            }
+
+            .image-icon {
+                font-size: 3rem;
+            }
+
+            .item-content {
+                padding: 25px 20px;
+            }
+
+            .item-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .item-content p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Küçük mobil cihazlar */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .features {
+                padding: 30px 15px;
+            }
+
+            .features h2 {
+                font-size: 1.8rem;
+            }
+
+            .features p {
+                font-size: 1rem;
+            }
+
+            .grid-container {
+                gap: 15px;
+            }
+
+            .image-placeholder {
+                height: 180px;
+            }
+
+            .image-icon {
+                font-size: 2.5rem;
+            }
+
+            .item-content {
+                padding: 20px 15px;
+            }
+
+            .item-content h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Grid animasyonları */
+        .grid-item {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .grid-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .grid-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .grid-item:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section genel animasyon */
+        .features {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: sectionFadeIn 0.8s ease forwards;
+        }
+
+        @keyframes sectionFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Grid gap demonstration styles */
+        .gap-info {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .gap-info h4 {
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+
+        .gap-info p {
+            color: #555;
+            font-size: 0.95rem;
+            margin: 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <section class="features">
+        <h2>Özelliklerimiz</h2>
+        <p>
+            Sizlere sunduğumuz benzersiz hizmetler ve çözümlerle fark yaratıyoruz. 
+            Modern teknoloji ve uzman kadromuzla her detayda kaliteyi hedefliyoruz.
+        </p>
+
+        <!-- CSS Grid Container -->
+        <div class="grid-container">
+            <!-- Grid Öğesi 1 -->
+            <div class="grid-item">
+                <div class="image-placeholder">
+                    <div class="image-icon">🚀</div>
+                </div>
+                <div class="item-content">
+                    <h3>Hızlı Performans</h3>
+                    <p>En son teknolojileri kullanarak projelerinizi hızla hayata geçiriyor, zamandan tasarruf etmenizi sağlıyoruz. Optimize edilmiş süreçlerle maksimum verimlilik.</p>
+                </div>
+            </div>
+
+            <!-- Grid Öğesi 2 -->
+            <div class="grid-item">
+                <div class="image-placeholder">
+                    <div class="image-icon">⭐</div>
+                </div>
+                <div class="item-content">
+                    <h3>Premium Kalite</h3>
+                    <p>Yılların deneyimi ve uzman kadromuzla size en kaliteli hizmeti sunuyor, beklentilerinizi aşmayı hedefliyoruz. Her detayda mükemmellik anlayışı.</p>
+                </div>
+            </div>
+
+            <!-- Grid Öğesi 3 -->
+            <div class="grid-item">
+                <div class="image-placeholder">
+                    <div class="image-icon">🎯</div>
+                </div>
+                <div class="item-content">
+                    <h3>Hedef Odaklı</h3>
+                    <p>Müşterilerimizin hedeflerini anlayarak, onlara özel çözümler geliştiriyor ve başarıya ulaşmalarını destekliyoruz. Stratejik yaklaşım ve sonuç odaklılık.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid özelliklerini açıklayan bilgi kutusu -->
+        <div class="gap-info">
+            <h4>CSS Grid Özellikleri:</h4>
+            <p><strong>grid-template-columns: repeat(3, 1fr);</strong> - 3 eşit genişlikte sütun oluşturur</p>
+            <p><strong>gap: 30px;</strong> - Sütunlar ve satırlar arasında 30px boşluk bırakır</p>
+            <p><strong>Responsive:</strong> Tablet'te 2 sütun, mobilde 1 sütun düzenine geçer</p>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Grid öğelerini gözlemle
+        document.querySelectorAll('.grid-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Grid container hover efekti
+        const gridContainer = document.querySelector('.grid-container');
+        gridContainer.addEventListener('mouseenter', function() {
+            console.log('Grid CSS Özellikleri:');
+            console.log('display: grid');
+            console.log('grid-template-columns: repeat(3, 1fr)');
+            console.log('gap: 30px');
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dönüşümlü İçerik Blokları</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .content-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            gap: 40px; /* Öğeler arasındaki boşluğu artırır */
+        }
+
+        .image-container {
+            flex: 1;
+            min-width: 250px; /* Küçük ekranlarda resmin çok küçülmesini engeller */
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .text-container {
+            flex: 2;
+        }
+
+        .text-container h2 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        .text-container p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* İkinci bölüm için flex yönünü tersine çeviririz */
+        .content-section.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        /* Ekran boyutu küçüldüğünde flex yönünü sütun haline getiririz */
+        @media (max-width: 768px) {
+            .content-section {
+                flex-direction: column;
+            }
+
+            .content-section.reverse {
+                flex-direction: column; /* Mobil görünümde yönü sütun olarak tutarız */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="content-section">
+        <div class="image-container">
+            <img src="https://via.placeholder.com/600x400.png?text=Görsel+1" alt="Açıklayıcı metin 1">
+        </div>
+        <div class="text-container">
+            <h2>Başlık 1</h2>
+            <p>Bu metin, sol taraftaki görseli ve sağ taraftaki metin içeriğini gösteren ilk bölümün bir parçasıdır. Flexbox ile iki sütunlu bir düzen oluşturduk. Bu düzen, ekran genişliğine göre kendiliğinden uyum sağlar.</p>
+        </div>
+    </section>
+
+    <section class="content-section reverse">
+        <div class="image-container">
+            <img src="https://via.placeholder.com/600x400.png?text=Görsel+2" alt="Açıklayıcı metin 2">
+        </div>
+        <div class="text-container">
+            <h2>Başlık 2</h2>
+            <p>Bu metin, görselin ve metnin yer değiştirdiği ikinci bölümün bir parçasıdır. Bunu, HTML yapısını değiştirmeden yalnızca CSS'deki <code>flex-direction: row-reverse;</code> özelliği ile sağladık. Bu yöntem, özellikle içerik yönetim sistemlerinde veya dinamik içeriklerde büyük kolaylık sağlar.</p>
+        </div>
+    </section>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dönüşümlü İçerik Blokları</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .content-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            gap: 40px; /* Öğeler arasındaki boşluğu artırır */
+        }
+
+        .image-container {
+            flex: 1;
+            min-width: 250px; /* Küçük ekranlarda resmin çok küçülmesini engeller */
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .text-container {
+            flex: 2;
+        }
+
+        .text-container h2 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        .text-container p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* İkinci bölüm için flex yönünü tersine çeviririz */
+        .content-section.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        /* Ekran boyutu küçüldüğünde flex yönünü sütun haline getiririz */
+        @media (max-width: 768px) {
+            .content-section {
+                flex-direction: column;
+            }
+
+            .content-section.reverse {
+                flex-direction: column; /* Mobil görünümde yönü sütun olarak tutarız */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="content-section">
+        <div class="image-container">
+            <img src="https://via.placeholder.com/600x400.png?text=Görsel+1" alt="Açıklayıcı metin 1">
+        </div>
+        <div class="text-container">
+            <h2>Başlık 1</h2>
+            <p>Bu metin, sol taraftaki görseli ve sağ taraftaki metin içeriğini gösteren ilk bölümün bir parçasıdır. Flexbox ile iki sütunlu bir düzen oluşturduk. Bu düzen, ekran genişliğine göre kendiliğinden uyum sağlar.</p>
+        </div>
+    </section>
+
+    <section class="content-section reverse">
+        <div class="image-container">
+            <img src="https://via.placeholder.com/600x400.png?text=Görsel+2" alt="Açıklayıcı metin 2">
+        </div>
+        <div class="text-container">
+            <h2>Başlık 2</h2>
+            <p>Bu metin, görselin ve metnin yer değiştirdiği ikinci bölümün bir parçasıdır. Bunu, HTML yapısını değiştirmeden yalnızca CSS'deki <code>flex-direction: row-reverse;</code> özelliği ile sağladık. Bu yöntem, özellikle içerik yönetim sistemlerinde veya dinamik içeriklerde büyük kolaylık sağlar.</p>
+        </div>
+    </section>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyarlı Izgara</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .team-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .team-section h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-section h3 {
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 40px;
+        }
+
+        .profile-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px; /* Görseller arasında boşluk bırakır */
+            max-width: 900px;
+            margin: 0 auto; /* Izgarayı sayfada ortalar */
+        }
+
+        .profile-item {
+            display: flex; /* Resmi ortalamak için Flexbox kullanılır */
+            justify-content: center;
+            align-items: center;
+            width: 150px; /* Sabit genişlik */
+            height: 150px; /* Sabit yükseklik */
+            overflow: hidden; /* Taşmayı gizler */
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease; /* Fare üzerine gelindiğinde animasyon ekler */
+        }
+
+        .profile-item:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Resmi kapsayıcının içine sığdırır */
+        }
+
+        /* Küçük ekranlar için düzenlemeler */
+        @media (max-width: 600px) {
+            .profile-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="team-section">
+        <h2>Takımımızla Tanışın</h2>
+        <h3>Alanında uzman ve deneyimli kadromuz</h3>
+        <div class="profile-grid">
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/007bff/FFFFFF?text=Üye+1" alt="Üye 1">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/6c757d/FFFFFF?text=Üye+2" alt="Üye 2">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/28a745/FFFFFF?text=Üye+3" alt="Üye 3">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/dc3545/FFFFFF?text=Üye+4" alt="Üye 4">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/ffc107/FFFFFF?text=Üye+5" alt="Üye 5">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/17a2b8/FFFFFF?text=Üye+6" alt="Üye 6">
+            </div>
+        </div>
+    </section>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyarlı Izgara</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .team-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .team-section h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-section h3 {
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 40px;
+        }
+
+        .profile-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px; /* Görseller arasında boşluk bırakır */
+            max-width: 900px;
+            margin: 0 auto; /* Izgarayı sayfada ortalar */
+        }
+
+        .profile-item {
+            display: flex; /* Resmi ortalamak için Flexbox kullanılır */
+            justify-content: center;
+            align-items: center;
+            width: 150px; /* Sabit genişlik */
+            height: 150px; /* Sabit yükseklik */
+            overflow: hidden; /* Taşmayı gizler */
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease; /* Fare üzerine gelindiğinde animasyon ekler */
+        }
+
+        .profile-item:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Resmi kapsayıcının içine sığdırır */
+        }
+
+        /* Küçük ekranlar için düzenlemeler */
+        @media (max-width: 600px) {
+            .profile-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="team-section">
+        <h2>Takımımızla Tanışın</h2>
+        <h3>Alanında uzman ve deneyimli kadromuz</h3>
+        <div class="profile-grid">
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/007bff/FFFFFF?text=Üye+1" alt="Üye 1">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/6c757d/FFFFFF?text=Üye+2" alt="Üye 2">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/28a745/FFFFFF?text=Üye+3" alt="Üye 3">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/dc3545/FFFFFF?text=Üye+4" alt="Üye 4">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/ffc107/FFFFFF?text=Üye+5" alt="Üye 5">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/17a2b8/FFFFFF?text=Üye+6" alt="Üye 6">
+            </div>
+        </div>
+    </section>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyarlı Izgara</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .team-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .team-section h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-section h3 {
+            color: #666;
+            margin-top: 0;
+            margin-bottom: 40px;
+        }
+
+        .profile-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px; /* Görseller arasında boşluk bırakır */
+            max-width: 900px;
+            margin: 0 auto; /* Izgarayı sayfada ortalar */
+        }
+
+        .profile-item {
+            display: flex; /* Resmi ortalamak için Flexbox kullanılır */
+            justify-content: center;
+            align-items: center;
+            width: 150px; /* Sabit genişlik */
+            height: 150px; /* Sabit yükseklik */
+            overflow: hidden; /* Taşmayı gizler */
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease; /* Fare üzerine gelindiğinde animasyon ekler */
+        }
+
+        .profile-item:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Resmi kapsayıcının içine sığdırır */
+        }
+
+        /* Küçük ekranlar için düzenlemeler */
+        @media (max-width: 600px) {
+            .profile-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="team-section">
+        <h2>Takımımızla Tanışın</h2>
+        <h3>Alanında uzman ve deneyimli kadromuz</h3>
+        <div class="profile-grid">
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/007bff/FFFFFF?text=Üye+1" alt="Üye 1">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/6c757d/FFFFFF?text=Üye+2" alt="Üye 2">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/28a745/FFFFFF?text=Üye+3" alt="Üye 3">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/dc3545/FFFFFF?text=Üye+4" alt="Üye 4">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/ffc107/FFFFFF?text=Üye+5" alt="Üye 5">
+            </div>
+            <div class="profile-item">
+                <img src="https://via.placeholder.com/150/17a2b8/FFFFFF?text=Üye+6" alt="Üye 6">
+            </div>
+        </div>
+    </section>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Kartları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fffbea;
+      color: #333;
+    }
+
+    .pricing-section {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-section h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffeb3b;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .card ul {
+      list-style: none; /* Madde işaretlerini kaldırır */
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Masaüstünde kartları yan yana göstermek */
+    @media (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pricing-section">
+    <h1>Bilgi Kartları</h1>
+    <p>Üç sarı kart ile öne çıkan bilgileri keşfedin.</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h2>Kart 1</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 2</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 3</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Kartları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fffbea;
+      color: #333;
+    }
+
+    .pricing-section {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-section h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffeb3b;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .card ul {
+      list-style: none; /* Madde işaretlerini kaldırır */
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Masaüstünde kartları yan yana göstermek */
+    @media (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pricing-section">
+    <h1>Bilgi Kartları</h1>
+    <p>Üç sarı kart ile öne çıkan bilgileri keşfedin.</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h2>Kart 1</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 2</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 3</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Kartları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fffbea;
+      color: #333;
+    }
+
+    .pricing-section {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-section h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffeb3b;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .card ul {
+      list-style: none; /* Madde işaretlerini kaldırır */
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Masaüstünde kartları yan yana göstermek */
+    @media (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pricing-section">
+    <h1>Bilgi Kartları</h1>
+    <p>Üç sarı kart ile öne çıkan bilgileri keşfedin.</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h2>Kart 1</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 2</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 3</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Kartları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fffbea;
+      color: #333;
+    }
+
+    .pricing-section {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-section h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffeb3b;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .card ul {
+      list-style: none; /* Madde işaretlerini kaldırır */
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Masaüstünde kartları yan yana göstermek */
+    @media (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pricing-section">
+    <h1>Bilgi Kartları</h1>
+    <p>Üç sarı kart ile öne çıkan bilgileri keşfedin.</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h2>Kart 1</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 2</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 3</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Kartları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fffbea;
+      color: #333;
+    }
+
+    .pricing-section {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .pricing-section h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-section p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffeb3b;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .card ul {
+      list-style: none; /* Madde işaretlerini kaldırır */
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* Masaüstünde kartları yan yana göstermek */
+    @media (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pricing-section">
+    <h1>Bilgi Kartları</h1>
+    <p>Üç sarı kart ile öne çıkan bilgileri keşfedin.</p>
+
+    <div class="card-container">
+      <div class="card">
+        <h2>Kart 1</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 2</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kart 3</h2>
+        <ul>
+          <li>Bilgi maddesi 1</li>
+          <li>Bilgi maddesi 2</li>
+          <li>Bilgi maddesi 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıkça Sorulan Sorular</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      color: #333;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .faq-section h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .faq-section h3.subtitle {
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: #555;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: #222;
+    }
+
+    .faq-item p {
+      margin: 0;
+      line-height: 1.5;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <h2>Sıkça Sorulan Sorular</h2>
+    <h3 class="subtitle">En çok merak edilen konuların cevaplarını burada bulabilirsiniz.</h3>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <h3>1. Teslimat süresi ne kadar?</h3>
+        <p>Genellikle siparişleriniz 2-3 iş günü içerisinde kargoya verilir ve bulunduğunuz bölgeye göre 5-7 gün içinde teslim edilir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. İade işlemi nasıl yapılır?</h3>
+        <p>Ürün teslim alındıktan sonraki 14 gün içerisinde iade talebinde bulunabilirsiniz. İade formunu doldurarak ürünü anlaşmalı kargo ile göndermeniz yeterlidir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Hangi ödeme yöntemlerini kabul ediyorsunuz?</h3>
+        <p>Kredi kartı, banka kartı ve kapıda ödeme seçeneklerimiz bulunmaktadır. Ayrıca güvenli ödeme için 3D Secure desteği de sunuyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıkça Sorulan Sorular</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      color: #333;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .faq-section h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .faq-section h3.subtitle {
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: #555;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: #222;
+    }
+
+    .faq-item p {
+      margin: 0;
+      line-height: 1.5;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <h2>Sıkça Sorulan Sorular</h2>
+    <h3 class="subtitle">En çok merak edilen konuların cevaplarını burada bulabilirsiniz.</h3>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <h3>1. Teslimat süresi ne kadar?</h3>
+        <p>Genellikle siparişleriniz 2-3 iş günü içerisinde kargoya verilir ve bulunduğunuz bölgeye göre 5-7 gün içinde teslim edilir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. İade işlemi nasıl yapılır?</h3>
+        <p>Ürün teslim alındıktan sonraki 14 gün içerisinde iade talebinde bulunabilirsiniz. İade formunu doldurarak ürünü anlaşmalı kargo ile göndermeniz yeterlidir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Hangi ödeme yöntemlerini kabul ediyorsunuz?</h3>
+        <p>Kredi kartı, banka kartı ve kapıda ödeme seçeneklerimiz bulunmaktadır. Ayrıca güvenli ödeme için 3D Secure desteği de sunuyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıkça Sorulan Sorular</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      color: #333;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .faq-section h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .faq-section h3.subtitle {
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: #555;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: #222;
+    }
+
+    .faq-item p {
+      margin: 0;
+      line-height: 1.5;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <h2>Sıkça Sorulan Sorular</h2>
+    <h3 class="subtitle">En çok merak edilen konuların cevaplarını burada bulabilirsiniz.</h3>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <h3>1. Teslimat süresi ne kadar?</h3>
+        <p>Genellikle siparişleriniz 2-3 iş günü içerisinde kargoya verilir ve bulunduğunuz bölgeye göre 5-7 gün içinde teslim edilir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. İade işlemi nasıl yapılır?</h3>
+        <p>Ürün teslim alındıktan sonraki 14 gün içerisinde iade talebinde bulunabilirsiniz. İade formunu doldurarak ürünü anlaşmalı kargo ile göndermeniz yeterlidir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Hangi ödeme yöntemlerini kabul ediyorsunuz?</h3>
+        <p>Kredi kartı, banka kartı ve kapıda ödeme seçeneklerimiz bulunmaktadır. Ayrıca güvenli ödeme için 3D Secure desteği de sunuyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıkça Sorulan Sorular</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      color: #333;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .faq-section h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .faq-section h3.subtitle {
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: #555;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: #222;
+    }
+
+    .faq-item p {
+      margin: 0;
+      line-height: 1.5;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <h2>Sıkça Sorulan Sorular</h2>
+    <h3 class="subtitle">En çok merak edilen konuların cevaplarını burada bulabilirsiniz.</h3>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <h3>1. Teslimat süresi ne kadar?</h3>
+        <p>Genellikle siparişleriniz 2-3 iş günü içerisinde kargoya verilir ve bulunduğunuz bölgeye göre 5-7 gün içinde teslim edilir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. İade işlemi nasıl yapılır?</h3>
+        <p>Ürün teslim alındıktan sonraki 14 gün içerisinde iade talebinde bulunabilirsiniz. İade formunu doldurarak ürünü anlaşmalı kargo ile göndermeniz yeterlidir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Hangi ödeme yöntemlerini kabul ediyorsunuz?</h3>
+        <p>Kredi kartı, banka kartı ve kapıda ödeme seçeneklerimiz bulunmaktadır. Ayrıca güvenli ödeme için 3D Secure desteği de sunuyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim ve Footer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    /* İletişim Bölümü */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-text {
+      flex: 1;
+    }
+
+    .contact-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-text p {
+      line-height: 1.6;
+    }
+
+    .contact-map {
+      flex: 1;
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Masaüstü için yan yana */
+    @media (min-width: 768px) {
+      .contact-container {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .contact-map iframe {
+        height: 400px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #eee;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #eee;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffeb3b;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-text">
+        <h3>Bizimle İletişime Geçin</h3>
+        <p>
+          Her türlü soru, öneri veya iş birliği için bize ulaşabilirsiniz.
+          Aşağıdaki haritadan ofisimizin konumunu görebilir ve yol tarifi alabilirsiniz.
+        </p>
+      </div>
+      <div class="contact-map">
+        <!-- Google Maps Embed Örneği -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.0637702707313!2d28.979530115661083!3d41.015137979299115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9d7c1a620a5%3A0xd5f0f76e3f3e!2sAyasofya!5e0!3m2!1str!2str!4v1694900000000!5m2!1str!2str" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Hakkımızda</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">İletişim</a>
+      <a href="#">Gizlilik Politikası</a>
+    </div>
+    <div class="copyright">
+      © 2025 Şirket Adı. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim ve Footer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    /* İletişim Bölümü */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-text {
+      flex: 1;
+    }
+
+    .contact-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-text p {
+      line-height: 1.6;
+    }
+
+    .contact-map {
+      flex: 1;
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Masaüstü için yan yana */
+    @media (min-width: 768px) {
+      .contact-container {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .contact-map iframe {
+        height: 400px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #eee;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #eee;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffeb3b;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-text">
+        <h3>Bizimle İletişime Geçin</h3>
+        <p>
+          Her türlü soru, öneri veya iş birliği için bize ulaşabilirsiniz.
+          Aşağıdaki haritadan ofisimizin konumunu görebilir ve yol tarifi alabilirsiniz.
+        </p>
+      </div>
+      <div class="contact-map">
+        <!-- Google Maps Embed Örneği -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.0637702707313!2d28.979530115661083!3d41.015137979299115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9d7c1a620a5%3A0xd5f0f76e3f3e!2sAyasofya!5e0!3m2!1str!2str!4v1694900000000!5m2!1str!2str" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Hakkımızda</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">İletişim</a>
+      <a href="#">Gizlilik Politikası</a>
+    </div>
+    <div class="copyright">
+      © 2025 Şirket Adı. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim ve Footer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    /* İletişim Bölümü */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-text {
+      flex: 1;
+    }
+
+    .contact-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-text p {
+      line-height: 1.6;
+    }
+
+    .contact-map {
+      flex: 1;
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Masaüstü için yan yana */
+    @media (min-width: 768px) {
+      .contact-container {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .contact-map iframe {
+        height: 400px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #eee;
+      padding: 2rem 1rem 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #eee;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffeb3b;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-text">
+        <h3>Bizimle İletişime Geçin</h3>
+        <p>
+          Her türlü soru, öneri veya iş birliği için bize ulaşabilirsiniz.
+          Aşağıdaki haritadan ofisimizin konumunu görebilir ve yol tarifi alabilirsiniz.
+        </p>
+      </div>
+      <div class="contact-map">
+        <!-- Google Maps Embed Örneği -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.0637702707313!2d28.979530115661083!3d41.015137979299115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9d7c1a620a5%3A0xd5f0f76e3f3e!2sAyasofya!5e0!3m2!1str!2str!4v1694900000000!5m2!1str!2str" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Hakkımızda</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">İletişim</a>
+      <a href="#">Gizlilik Politikası</a>
+    </div>
+    <div class="copyright">
+      © 2025 Şirket Adı. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+</body>
+</html>
